@@ -1,0 +1,41 @@
+{
+ "skill": "c088a724.d0b8dbc0",
+ "harness": "1.1",
+ "name": "Calories and Lifts",
+ "prompt": "A widget for my calorie and lifting tracker, kept in my own Google Sheet called Calorie Log, read and written through the Google Sheets connector. It shows the kcal left toward my daily goal as the big number with a bar, and protein, carbs and fat against my goals. Plate shows what I ate today, Plates shows today's workout day from my split with sets done and PRs. A Weekly summary shows the last 7 days of kcal and protein, days on target, workouts, this week's PRs and Claude's 2 sentences on the week, asked at most every 3 hours and only when the numbers changed. I can log a food or a set again, and Undo removes what the widget saved today. Same look as my Android widget: indigo ground, peach for food, mint for lifts, white text.",
+ "look": {
+  "level": 3,
+  "style": "Fill to goal",
+  "idea": "How much more to eat today, and today's lift",
+  "hero": "kcal left, over a peach bar that fills toward the daily goal",
+  "archetype": "level",
+  "palette": "indigo ground, peach for food, mint for lifts, white ink, lilac macro bars",
+  "type": "default, hero 34 bold, labels 15, rows 13"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Google Sheets",
+  "tools": [
+   "get_values",
+   "append_values",
+   "batch_clear_values"
+  ],
+  "reads": [
+   "get_values"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  }
+ ]
+}

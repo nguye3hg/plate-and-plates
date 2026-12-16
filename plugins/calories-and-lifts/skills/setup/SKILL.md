@@ -1,11 +1,11 @@
 ---
 name: setup
-description: Sets up the Calories and Lifts tracker for a new person - makes a "Calorie Log" Google Sheet in their own Drive with their goals and gym split, then builds the matching Android Home screen widget. Use for "set up my calorie tracker", "set up calories and lifts", "make my calorie widget", "rebuild my calorie widget", or "update my calorie widget" (new goals or a new split).
+description: Sets up the Calories and Lifts tracker for a new person - makes a "Calorie Log" Google Sheet in their own Drive with their goals and gym split, then builds the matching Android or iPhone Home screen widget. Use for "set up my calorie tracker", "set up calories and lifts", "make my calorie widget", "rebuild my calorie widget", or "update my calorie widget" (new goals or a new split).
 ---
 
 # Set up Calories and Lifts
 
-Give the person 2 things: a Google Sheet called "Calorie Log" in their own Drive, and (on Android) a Home screen widget linked to it. Talk in short, plain sentences. Do the steps in order. All files named below are in this skill's own folder.
+Give the person 2 things: a Google Sheet called "Calorie Log" in their own Drive, and (on Android or iPhone) a Home screen widget linked to it. Talk in short, plain sentences. Do the steps in order. All files named below are in this skill's own folder.
 
 If the person only asks for the widget ("make my calorie widget"), or to change it, skip to step 5 and find the sheet as the `log` skill of this plugin does.
 
@@ -45,9 +45,13 @@ If the `anthropic-skills:google-workspace` skill is listed, load it first.
 
 If a call fails, read the error, fix only that request and try again once. Then tell the person what is missing.
 
-## 5. Build the widget (Android only)
+## 5. Build the widget (Android or iPhone)
 
-Only when this chat runs in the Claude Android app (a tool, loaded or deferred, has `alarm_create_v0` in its name) and the `anthropic-skills:android-widget-builder` skill is listed. Otherwise skip this step and say: "To get the Home screen widget, open a new chat in the Claude app on your Android phone and type: make my calorie widget." Widget building needs a Pro, Max or Ultra plan.
+Pick the phone first:
+
+- **Android**: this chat runs in the Claude Android app (a tool, loaded or deferred, has `alarm_create_v0` in its name) and the `anthropic-skills:android-widget-builder` skill is listed. Follow "On Android" below.
+- **iPhone or iPad**: no tool has `alarm_create_v0` in its name, the `anthropic-skills:iphone-widget-builder` skill is listed, and the chat runs in the Claude iPhone or iPad app (a tool has `claude-device__reminder_create` or `device_marker` in its name) or the person says they use an iPhone or iPad. Follow "On iPhone" below.
+- Otherwise skip this step and say: "To get the Home screen widget, open a new chat in the Claude app on your Android phone or iPhone and type: make my calorie widget." Widget building needs a Pro, Max or Ultra plan.
 
 On Android:
 
@@ -67,10 +71,30 @@ On Android:
 
 To change an existing widget (new goals or split), only after the person's yes: find the artifact "Calories and Lifts" of type Android widget, follow the widget guide's "To change a widget", and change only the SETUP BLOCK.
 
+On iPhone:
+
+0. First list the person's artifacts and look for an iPhone widget titled "Calories and Lifts" (its files have `widget.js` and `widget.json`, and its type is not the Android widget). If one exists, ask: "You already have a Calories and Lifts iPhone widget. Update that one, or make a new one?" Never change an existing widget without their yes, and never change an Android widget from here. For a new one while another artifact already has the title "Calories and Lifts", set `"name"` in `widget.json` to "Calories and Lifts iPhone".
+1. Load `anthropic-skills:iphone-widget-builder` with the Skill tool. Follow it as for a NEW widget, with these changes:
+   - Start from the 4 files in `references/widget-ios/`: write `widget.js`, `widget.json`, `look.json` and `replies.json` into the new widget folder with the file tools, copying their text. The look and the code come from these files, not from a new design: run the guide's `--look` step on the copied `look.json` as it says, but keep the template's look ("Fill to goal") whatever idea it picks, and keep `look` in `widget.json`.
+   - In `widget.js` change ONLY the lines between `SETUP BLOCK` and `END OF SETUP BLOCK`, as on Android: `SHEET`, `GOAL`, `SPLIT`, `DAYS` and `PLAN` (the iPhone file has no `SHORT`).
+   - In `replies.json` (made-up answers for the checks only, never published): replace every `PASTE_SHEET_ID_HERE` with SHEET_ID, every `2026-12-16` with today's date (YYYY-MM-DD), and every `46372` with today's sheet day number (days since 1899-12-30; 46372 is 2026-12-16). Rename the sample lifts to exercises of the person's Day 1, and "Day 1 – Push" to their Day 1 name.
+   - Keep `widget.json` as it is (but for the name in step 0). Its connector is Google Sheets with get_values, append_values and batch_clear_values. Add no Control Center control.
+   - Follow the widget guide's Connector step (its 1 question, unless the person already said yes to reading their sheet for this widget), all its checks, and its publish steps. The artifact stays private.
+2. Tell the person what the guide's step 7 says (how to add it to the Home Screen and the Lock Screen), and that an iPhone widget has no text box: new foods and lifts are logged in any Claude chat with the `log` skill, and the widget logs again a food or set from today with one tap.
+
+To change an existing iPhone widget (new goals or split), only after the person's yes: find that artifact, follow the iPhone widget guide's "To change a widget", and change only the SETUP BLOCK.
+
 ## 6. Finish
 
 Reply in a few short lines:
 
 - The sheet link (and the widget, if made).
-- How to log: in any chat, type or send a photo - "2 eggs", "bench 80 kg 3x8", "I weigh 70.5 kg". In the widget, tap + and type.
-- Each Save from the widget shows a check screen from the Claude app first. Scroll down and tap the button to allow it.
+- How to log: in any chat, type or send a photo - "2 eggs", "bench 80 kg 3x8", "I weigh 70.5 kg". In the Android widget, tap + and type. The iPhone widget has no typing: it logs again a food or set from today.
+- Each Save from the Android widget shows a check screen from the Claude app first. Scroll down and tap the button to allow it. On iPhone a Save can ask for a second tap ("Tap again").
+
+For iPhone users only, add these short tips (a few lines, no more):
+
+1. **Photos:** put "Analyze Photo with Claude" on the Action button, the Lock Screen or Control Center (Settings > Action Button > Controls).
+2. **Fast typing** (not tested yet): make a "Log food" Shortcut: Ask for Input, then Ask Claude with "Log this in my Calorie Log: " + Provided Input. Choose it in Settings > Action Button > Shortcut. On an iPhone without an Action button, use Back Tap (Settings > Accessibility > Touch > Back Tap).
+
+Shortcut link: none yet. When this line holds an iCloud link (https://www.icloud.com/shortcuts/...), give that link in tip 2 instead of the steps.

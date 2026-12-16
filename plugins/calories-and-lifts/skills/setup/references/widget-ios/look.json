@@ -1,0 +1,12 @@
+{"level": 3, "use": "personal",
+  "core": "kcal left toward the daily goal with a bar, protein carbs fat against goals, Plate: today's foods, Plates: today's workout day from the split with sets done and PRs, Weekly summary: 7 days kcal and protein, days on target, workouts, PRs this week, Claude's 2 sentences, Save and Undo to the sheet",
+  "asked": "same look as my Android Calories and Lifts widget: indigo ground, peach for food, mint for lifts, white text",
+  "theme": false, "build": "water",
+  "things": ["dinner plate", "weight plate", "barbell", "food scale", "measuring cup", "gym logbook"],
+  "ideas": [
+    {"name": "Fill to goal", "body": "indigo ground, kcal left as the white hero over a peach bar that fills toward the goal, thin lilac macro bars, Plate rows in peach and Plates rows in mint", "holds": "bar fill is kcal eaten of the goal, each thin bar a macro of its goal, a mint tick per exercise done", "detail": "no meal times, no brands", "own": false, "ground": "#4036C9 #FFC4B0 #9BE7C4 #FFFFFF, dark #231E63", "type": "default", "rows": "name left, kcal or sets right in the section color", "fit": 5, "calm": false},
+    {"name": "Two plates", "body": "a peach ring for food and a mint ring of weight plates for sets, side by side on indigo", "holds": "peach ring is kcal of goal, mint ring is sets done of planned", "detail": "macros only as numbers", "own": false, "ground": "#4036C9 #FFC4B0 #9BE7C4 #FFFFFF, dark #231E63", "type": "rounded", "rows": "under each ring its top items", "fit": 4, "calm": false},
+    {"name": "Logbook page", "body": "a ruled page, foods and sets as lines, kcal left in the margin", "holds": "lines are entries, margin number is kcal left", "detail": "no bars", "own": false, "ground": "#F4F1EA #2B2A6B #C2452D, dark #1C1B2E", "type": "default", "rows": "ruled lines", "fit": 3, "calm": false},
+    {"name": "Plain card", "body": "white card, ink number, one indigo bar", "holds": "number is kcal left, bar is kcal eaten", "detail": "no section colors", "own": false, "ground": "#FFFFFF #1C1C28 #4036C9, dark #121419", "type": "default", "rows": "name and value in gray", "fit": 3, "calm": true}
+  ]
+}
