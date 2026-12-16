@@ -4,8 +4,9 @@
 const SHEET = "PASTE_SHEET_ID_HERE";   // the sheet's id; the connector signs in as the person
 const GOAL = { k: 2000, p: 150, c: 200, f: 65 };   // daily goals: kcal, protein, carbs, fat (g), as in the sheet's Daily tab
 const SPLIT = ["Push", "Pull", "Legs"];   // 1 short name a program day, in order
+const SHORT = ["Push", "Pull", "Legs"];   // the same, 10 letters at most: shown where a name does not fit
 const DAYS = ["Day 1 – Push", "Day 2 – Pull", "Day 3 – Legs"];   // as the sheet's Program tab names them
-// The split: [name shown, sets, reps, names in the sheet (the first is the Program tab's)].
+// The split: [name shown, sets, reps, names in the sheet (the first is the Program tab's), short name (optional, 14 letters at most: shown where the name does not fit)].
 const PLAN = [
   [["Bench press", 3, "6–10", ["Bench Press", "Bench"]], ["Incline DB press", 3, "8–10", ["Incline DB Press", "Incline Press"]], ["Shoulder press", 3, "8–10", ["Shoulder Press", "Overhead Press"]],
     ["Lateral raises", 3, "12–15", ["Lateral Raise"]], ["Triceps pushdown", 3, "10–12", ["Triceps Pushdown", "Pushdown"]]],
@@ -24,6 +25,11 @@ const TRACK = { color: INK, opacity: 0.18 }, LINE = { color: INK, opacity: 0.4 }
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" }, LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 const T = (s, font, o = {}) => Text(String(s), { font, color: INK, lineLimit: 1, ...o });
 const G = (s, font = 13, o = {}) => T(s, font, { color: SOFT, ...o });
+// FITTING NAMES: a guess of a text's width (wide letters count more), wrapped by whole words. pick() gives the first choice that fits, else the most whole words of the last that fit: never a cut word.
+const wOf = (t, size) => [...t].reduce((a, c) => a + (/[MWmw@%]/.test(c) ? 0.92 : /[A-Z0-9#&×–—]/.test(c) ? 0.7 : /[ijlI.,:;'!|\/ ()·-]/.test(c) ? 0.34 : 0.6), 0) * size;
+const fits = (t, w, size, lines = 1) => { let n = 1, line = ""; for (const word of String(t).split(" ")) { const next = line ? line + " " + word : word; if (wOf(next, size) <= w) line = next; else if (wOf(word, size) > w || ++n > lines) return false; else line = word; } return true; };
+const pick = (w, size, lines, ...choices) => { const all = choices.filter(Boolean).map(String); for (const c of all) if (fits(c, w, size, lines)) return c;
+  const words = (all.at(-1) ?? "").match(/[^\s\/]+[\s\/]*/g) ?? [""]; for (let k = words.length - 1; k > 0; k--) { const t = words.slice(0, k).join("").trim().replace(/(\s+(or|and|with|\+|\/|&|·|–|-))+$/i, "").replace(/[\s\/&·,+–(-]+$/, ""); if (t && fits(t, w, size, lines)) return t; } return words[0].replace(/[\s\/]+$/, ""); };
 
 // DATES, from start.js
 const DAY = 86400000;
@@ -105,8 +111,8 @@ function view(ctx) {
   const recs = (d?.prs ?? []).map(r => ({ ...r, k: keyOf(r.n) }));
   for (const l of lifts) { const k = keyOf(l.n), i = recs.findIndex(r => r.k === k), r = { n: l.n, kg: l.kg, r: l.r, day, k }; if (i < 0) recs.push(r); else if (beats(l, recs[i])) recs[i] = r; }
   const cur = s.cur % SPLIT.length;
-  const plan = PLAN[cur].map(([n, sets, reps, names]) => { const keys = [n, ...names].map(keyOf), mine = lifts.filter(l => keys.some(k => same(keyOf(l.n), k)));
-    return { n, sets, reps, done: mine, best: mine.reduce((b, x) => (beats(x, b) ? x : b), null), rec: recs.filter(r => keys.some(k => same(r.k, k))).reduce((b, x) => (beats(x, b) ? x : b), null), last: mine.at(-1) }; });
+  const plan = PLAN[cur].map(([n, sets, reps, names, short]) => { const keys = [n, ...names].map(keyOf), mine = lifts.filter(l => keys.some(k => same(keyOf(l.n), k)));
+    return { n, short, sets, reps, done: mine, best: mine.reduce((b, x) => (beats(x, b) ? x : b), null), rec: recs.filter(r => keys.some(k => same(r.k, k))).reduce((b, x) => (beats(x, b) ? x : b), null), last: mine.at(-1) }; });
   const extra = lifts.filter(l => !plan.some(p => p.done.includes(l)));
   return { day, foods, lifts, t, recs, cur, plan, extra, canUndo: s.day === day && s.mine.length > 0 };
 }
@@ -159,12 +165,12 @@ const main = (word, action, o = {}) => Button({ action, ...o }, T(word, word.len
 const quiet = (word, action, o = {}, args) => Button({ action, args, hidden: o.hidden }, T(word, 13, { weight: "semibold", height: 32, width: o.width, border: { color: LINE, width: 1 }, clip: "capsule" }));
 const round = (icon, label, action, o = {}) => Button({ action, args: o.args, hidden: o.hidden }, Icon(icon, { label, font: 17, color: SOFT, width: 32, height: 32, frameAlign: o.align ?? "trailing" }));
 const undo = (ctx, v, w = 94) => quiet(armed(ctx, "undo") ? "Tap again" : "Undo", "undo", { hidden: !v.canUndo, width: w });
-// a row's button: Undo on the row of the last entry that this widget saved, else Add
-const add = (ctx, key, action, args, hidden, ids = []) => ids.includes(ctx.state.mine.at(-1)?.id) && ctx.state.day === dayOf(ctx.now, ctx.timeZone) ? quiet(armed(ctx, "undo") ? "Tap again" : "Undo", "undo", { width: 94 })
+// a row's button: Undo on the row of the last entry that this widget saved, else Add. Medium keeps Add (2 rows a page: a swap would move the other row's Add) and has Undo by its List.
+const add = (ctx, key, action, args, hidden, ids = []) => ctx.family !== "medium" && ids.includes(ctx.state.mine.at(-1)?.id) && ctx.state.day === dayOf(ctx.now, ctx.timeZone) ? quiet(armed(ctx, "undo") ? "Tap again" : "Undo", "undo", { width: 94 })
   : quiet(armed(ctx, key) ? "Tap again" : "Add", action, { hidden, width: 94 }, args);
 const groupFoods = foods => { const m = new Map(); for (const x of foods) { const k = x.n + "|" + x.k; m.set(k, m.has(k) ? { ...m.get(k), times: m.get(k).times + 1, ids: [...m.get(k).ids, x.id] } : { ...x, times: 1, ids: [x.id] }); } return [...m.values()].reverse(); };
 const row = (h, title, value, tone, btn, two) => HStack({ height: h, maxWidth: "infinity", spacing: 8, padding: two ? { trailing: 36 } : 0 },
-  VStack({ align: "leading", spacing: 4, ...LEFT }, T(title, 13, { weight: "semibold", lineLimit: two ? 2 : 1, privacy: true }), T(value, 13, { color: tone, privacy: true })), btn);
+  VStack({ align: "leading", spacing: 4, ...LEFT, ...(two ? { maxHeight: "infinity", padding: { vertical: 6 } } : {}) }, T(title, 13, { weight: "semibold", lineLimit: two ? 2 : 1, privacy: true }), two ? Spacer({ minLength: 4 }) : null, T(value, 13, { color: tone, privacy: true })), btn);
 const setText = (ctx, l) => (l.kg ? load(ctx, l.kg) + " × " : "") + l.r + (l.kg ? "" : " reps");
 // views: small and medium turn sum → Plate → Plates; large Plate → Plates → Weekly summary; the others Plate → Plates
 const VIEWS = { small: ["sum", "food", "lift"], medium: ["sum", "food", "lift"], large: ["food", "lift", "week"] }, SHOW = { sum: "Show today", food: "Show Plate", lift: "Show Plates", week: "Show weekly summary" };
@@ -172,20 +178,32 @@ const viewsOf = ctx => VIEWS[ctx.family] ?? ["food", "lift"];
 const tabOf = ctx => { const list = viewsOf(ctx), t = ctx.state.tab?.[ctx.family]; return list.includes(t) ? t : list[0]; };
 const nextView = ctx => { const list = viewsOf(ctx), next = list[(list.indexOf(tabOf(ctx)) + 1) % list.length]; return round("caret-right", SHOW[next], "showTab", { args: { tab: next }, align: "topTrailing" }); };
 // a List of today's foods (Plate) or today's split day (Plates), then this week's other PRs. tiny: small, with no Header (the next-view button has its corner) and no Add.
-function listOf(ctx, v, tab, h, tiny, room = ctx.family === "medium" ? 76 : 0) {
-  const fit = Math.max(1, Math.floor((h - (tiny ? 24 : 32)) / (tiny ? 64 : 48))), rh = (h - (tiny ? 24 : 32)) / fit, food = tab === "food", next = (v.cur + 1) % SPLIT.length;
-  const head = food ? "Plate" : "Plates · " + SPLIT[v.cur];
+// w: the List's width. Names that do not fit take their short name (SHORT, a PLAN row's 5th item, or "Day N"), else their first whole words.
+// bare: no Header (small and medium: the room goes to rows; the host's page buttons take the top 24 pt).
+function listOf(ctx, v, tab, h, tiny, room = 0, w = ctx.width - 40, bare = tiny) {
+  const top = bare ? 24 : 32, fit = Math.max(1, Math.floor((h - top) / (tiny ? 64 : 48))), rh = (h - top) / fit, food = tab === "food", next = (v.cur + 1) % SPLIT.length;
+  const tw = tiny ? w - 36 : w - 102, lines = tiny ? 2 : 1, name = (...c) => pick(tw, 13, lines, ...c), say = (...c) => pick(tw, 13, 1, ...c);
+  const hw = w - room - (tiny ? 50 : 100) - 8;   // the Header's room: the host's page buttons take up to 100 pt at its end
+  const head = food ? "Plate" : pick(hw, 15, 1, "Plates · " + SPLIT[v.cur], "Plates · " + SHORT[v.cur], "Plates · Day " + (v.cur + 1), "Plates");
   const prs = v.recs.filter(r => r.day > v.day - 7 && r.day <= v.day && !v.plan.some(p => p.rec === r) && !v.extra.some(l => keyOf(l.n) === r.k));
-  const items = food ? (v.foods.length ? groupFoods(v.foods).slice(0, 40).map(i => row(rh, i.n + (i.times > 1 ? " ×" + i.times : ""), num(ctx, i.k) + " kcal" + (tiny ? "" : " · P " + Math.round(i.p) + " g"), PEACH,
+  const wd = r => sayDay(r.day, ctx.locale, { weekday: "short" });
+  // this week's other PRs: first in small and medium, where a page holds 1 or 2 rows (a long day would push them many taps away), else after the day's lifts
+  const few = fit < 3, prRows = food ? [] : prs.slice(0, 10).map((r, i) => row(rh, name(r.n), say("PR this week · " + setText(ctx, r) + " · " + wd(r), "PR " + setText(ctx, r) + " · " + wd(r), "PR " + wd(r)), MINT, tiny ? null : add(ctx, "r" + i, "set", {}, true), tiny));
+  // the PRs of the split's other days, after today's: small and medium cannot switch the day, and a long split would put them many taps away
+  const dayOfRec = r => PLAN.findIndex((d, di) => di !== v.cur && d.some(([n, , , names]) => [n, ...names].some(x => same(r.k, keyOf(x)))));
+  const older = food ? [] : v.recs.filter(r => !prs.includes(r) && !v.plan.some(p => p.rec === r) && dayOfRec(r) >= 0).slice(0, Math.max(0, 38 - v.plan.length - prRows.length - Math.min(v.extra.length, 20)))
+    .map(r => { const d = "Day " + (dayOfRec(r) + 1); return row(rh, name(r.n), say("PR " + setText(ctx, r) + " · " + d, "PR " + setText(ctx, r), "PR · " + d), SOFT, tiny ? null : add(ctx, "o", "set", {}, true), tiny); });
+  const items = food ? (v.foods.length ? groupFoods(v.foods).slice(0, 40).map(i => row(rh, name(i.n + (i.times > 1 ? " ×" + i.times : ""), i.n), say(num(ctx, i.k) + " kcal" + (tiny ? "" : " · P " + Math.round(i.p) + " g"), num(ctx, i.k) + " kcal"), PEACH,
       tiny ? null : add(ctx, "f" + keyOf(i.n) + i.k, "again", { n: i.n, k: i.k }, false, i.ids), tiny)) : [row(rh, "Empty plate", tiny ? "Nothing yet" : "Foods you log today show here", SOFT, null, tiny)])
-    : [...v.plan.map((p, i) => { const pr = p.rec && p.rec.day === v.day;
-      return row(rh, p.n, p.best ? (pr ? "PR · " : "Done · ") + (tiny ? p.done.length + " sets" : p.done.length + " sets, best " + setText(ctx, p.best)) : p.sets + "×" + p.reps + (p.rec && !tiny ? " · PR " + setText(ctx, p.rec) : ""),
-        p.best ? MINT : SOFT, tiny ? null : add(ctx, "l" + i, "set", { i }, !p.last, p.done.map(l => l.id)), tiny); }),
-      ...v.extra.slice(0, 20).map((l, i) => row(rh, l.n, tiny ? "Also today" : "Also today · " + setText(ctx, l), MINT, tiny ? null : add(ctx, "x" + i, "set", { x: i }, false, [l.id]), tiny)),
-      ...prs.slice(0, 10).map((r, i) => row(rh, r.n, tiny ? "PR " + sayDay(r.day, ctx.locale, { weekday: "short" }) : "PR this week · " + setText(ctx, r) + " · " + sayDay(r.day, ctx.locale, { weekday: "short" }), MINT, tiny ? null : add(ctx, "r" + i, "set", {}, true), tiny)),
-      ...(tiny ? [] : [row(rh, "Next: " + SPLIT[next], "Switch today's day", SOFT, quiet("Switch", "skip", { width: 94 }))])];
-  if (tiny) return List({ id: tab, spacing: 0 }, items);
-  return List({ id: tab, spacing: 0 }, Header({ height: 32, padding: { trailing: room } }, T(head, 15, { weight: "semibold", color: food ? PEACH : MINT, minScale: 0.8, ...LEFT })), items);
+    : [...(few ? prRows : []), ...v.plan.map((p, i) => { const pr = p.rec && p.rec.day === v.day, plan = p.sets + "×" + p.reps;
+      const value = p.best ? say((pr ? "PR · " : "Done · ") + p.done.length + " sets, best " + setText(ctx, p.best), (pr ? "PR · " : "Done · ") + p.done.length + " sets", p.done.length + " sets")
+        : say(p.rec ? plan + " · PR " + setText(ctx, p.rec) : plan, p.rec ? "PR " + setText(ctx, p.rec) : plan, plan, p.sets + " sets");
+      return row(rh, name(p.n, p.short), value, p.best ? MINT : SOFT, tiny ? null : add(ctx, "l" + i, "set", { i }, !p.last, p.done.map(l => l.id)), tiny); }),
+      ...v.extra.slice(0, 20).map((l, i) => row(rh, name(l.n), say("Also today · " + setText(ctx, l), "Also today"), MINT, tiny ? null : add(ctx, "x" + i, "set", { x: i }, false, [l.id]), tiny)),
+      ...(few ? [] : prRows), ...older,
+      ...(tiny ? [] : [row(rh, say("Next: " + SPLIT[next], "Next: " + SHORT[next], "Next: Day " + (next + 1)), "Switch today's day", SOFT, quiet("Switch", "skip", { width: 94 }))])];
+  if (bare) return List({ id: tab, spacing: 0 }, items);
+  return List({ id: tab, spacing: 0 }, Header({ height: 32, padding: { trailing: room } }, T(head, 15, { weight: "semibold", color: food ? PEACH : MINT, ...LEFT })), items);
 }
 // The week: kcal of each of the 7 days, today last, the goal as a dashed line; the sums; Claude's 2 sentences.
 function weekBlock(ctx, v, w, chartH, title, noPRs) {
@@ -196,14 +214,16 @@ function weekBlock(ctx, v, w, chartH, title, noPRs) {
   const chart = wk.any ? Chart({ type: "bar", data: wk.days.map(x => ({ x: sayDay(x.d, ctx.locale, { weekday: "short" }), y: Math.round(x.k) })), color: PEACH, goal: GOAL.k, highlight: -1, barRadius: 4, yAxis: false, axisColor: SOFT, ...size, width: w, privacy: true })
     : G("Your week fills in as you log", 13, { ...size, ...LEFT });
   const note = ctx.state.note?.text;
+  const prLine = () => { let t = "PRs: " + wk.prs[0].n; for (const p of wk.prs.slice(1)) { if (!fits(t + ", " + p.n + " +9", w, 13)) break; t += ", " + p.n; } const more = wk.prs.length - t.split(", ").length;
+    return pick(w, 13, 1, t + (more > 0 ? " +" + more : ""), wk.prs.length + (wk.prs.length === 1 ? " new PR" : " new PRs")); };
   if (fill) return VStack({ align: "leading", spacing: 4, width: w, maxHeight: "infinity", frameAlign: "top" },
     title ? T(title, 15, { weight: "semibold", height: 32, ...LEFT }) : null, T(avg, 13, { weight: "semibold", privacy: true, ...LEFT }), G(stats, 13, { privacy: true, ...LEFT }),
-    wk.prs.length ? T("PRs: " + wk.prs.slice(0, 3).map(p => p.n).join(", "), 13, { color: MINT, privacy: true, ...LEFT }) : G("No new PRs this week", 13, LEFT),
+    wk.prs.length ? T(prLine(), 13, { color: MINT, privacy: true, ...LEFT }) : G("No new PRs this week", 13, LEFT),
     note ? T(note, 13, { lineLimit: 4, minScale: 0.85, ...LEFT, privacy: true }) : G("Claude's summary comes with the next load", 13, LEFT), Spacer({ minLength: 4, maxHeight: 4 }), chart);
   return VStack({ align: "leading", spacing: 4, width: w, maxHeight: "infinity", frameAlign: "top" },
     title ? T(title, 15, { weight: "semibold", height: 32, ...LEFT }) : null,
     T(avg, 13, { weight: "semibold", privacy: true, ...LEFT }), G(stats, 13, { privacy: true, ...LEFT }),
-    noPRs ? null : wk.prs.length ? T("PRs: " + wk.prs.slice(0, 3).map(p => p.n).join(", "), 13, { color: MINT, privacy: true, ...LEFT }) : G("No new PRs this week", 13, LEFT),
+    noPRs ? null : wk.prs.length ? T(prLine(), 13, { color: MINT, privacy: true, ...LEFT }) : G("No new PRs this week", 13, LEFT),
     chart, note ? T(note, 13, { lineLimit: 4, minScale: 0.85, height: 76, frameAlign: "topLeading", maxWidth: "infinity", privacy: true }) : G("Claude's summary comes with the next load", 13, { height: 76, frameAlign: "topLeading", maxWidth: "infinity" }));
 }
 
@@ -260,7 +280,9 @@ widget = {
     const last = v.foods.at(-1);
     const tab = tabOf(ctx);
     if (f === "small" || f === "medium") {
-      if (tab !== "sum") return VStack({ ...root, align: "leading", spacing: 0 }, corner(listOf(ctx, v, tab, H, f === "small"), H, f === "small" ? null : refresh(), nextView(ctx)));
+      if (tab !== "sum") return f === "small" ? VStack({ ...root, align: "leading", spacing: 0 }, corner(listOf(ctx, v, tab, H, true), H, nextView(ctx)))
+        : HStack({ ...root, align: "top", spacing: 8 }, listOf(ctx, v, tab, H, false, 0, W - 40, true), VStack({ spacing: 8, width: 32, maxHeight: "infinity", frameAlign: "top" }, nextView(ctx), refresh(),
+          Button({ action: "undo", hidden: !v.canUndo }, Icon("arrow-bend-up-left", { label: armed(ctx, "undo") ? "Tap again to undo" : "Undo", font: 17, color: SOFT, width: 32, height: 32, frameAlign: "trailing" }))));   // the next view keeps its top corner, as on the sum
       if (f === "small") return VStack({ ...root, align: "leading", spacing: 0 },
         corner(kcalBlock(ctx, v, W), 79, nextView(ctx)), Spacer({ minLength: 8 }),
         HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } },
@@ -279,7 +301,7 @@ widget = {
       const cw = (W - 32) / 2;
       return HStack({ ...root, align: "top", spacing: 32 }, VStack({ align: "leading", spacing: 12, width: cw }, top(cw, false), weekBlock(ctx, v, cw, 44, null)),
         VStack({ width: cw, spacing: 8, maxHeight: "infinity", frameAlign: "top" }, HStack({ spacing: 8, height: 32, maxWidth: "infinity", frameAlign: "trailing" }, G(tab === "food" ? "Today's foods" : "Today's lifts", 15, LEFT), nextView(ctx)),
-          corner(listOf(ctx, v, tab, H - 40, false, 40), H - 40, refresh())));
+          corner(listOf(ctx, v, tab, H - 40, false, 40, cw), H - 40, round("arrow-clockwise", "Refresh", "refresh"))));
     }
     if (f === "large") return VStack({ ...root, align: "leading", spacing: 0 }, top(W, true), gap(12), pane(H - 91));
     const wh = 16 * 2 + 72 + 76 + 3 * 4, h = H - 79 - 8 - 8 - wh;   // extraLarge: the list, then the week with a tall chart (its PRs are rows of Plates)
