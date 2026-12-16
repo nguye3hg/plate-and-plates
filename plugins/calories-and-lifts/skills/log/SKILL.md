@@ -5,9 +5,14 @@ description: Logs food, drinks, meals, food photos, nutrition labels, lifting se
 
 # Log food, lifts and weight
 
-All data lives in the person's Google Sheet "Calorie Log", read and written with the Google Sheets connector. Write short, plain replies.
+All data lives in the person's Google Sheet "Calorie Log", read and written with the Google Sheets connector.
 
 If the Google Sheets or Google Drive tools are missing, or no sheet is found, say: "Let's set it up first. Type: set up my calorie tracker." and stop.
+
+## Before logging
+
+- **Dates:** with no date given, use today. When the person gives a whole day or a whole week, log each day separately, with its own date.
+- **Unclear:** if something important is unclear (the amount, the brand, which day, kg or lb), ask ONE short question before logging. For small details, make the best guess and mark it "(est.)".
 
 ## Find the sheet
 
@@ -36,8 +41,9 @@ Rules for every write:
 
 1. Split the message or photo into items, each with an amount.
 2. For each item get kcal, carbs, fat and protein (whole numbers):
-   - a match in My foods (`My foods!A2:H`): scale its serving to the amount;
+   - a match in My foods (`My foods!A2:H`): scale its serving to the amount. Check this tab first, so the same food keeps the same numbers;
    - else a nutrition label that the person gave: read it exactly;
+   - else, for a new branded or packaged food, look up its nutrition label online (web search) and also append it to My foods, with the source ("Label, web");
    - else a typical estimate. Then add " (est.)" to the Meal.
 3. Meal: the person's word, else by the time: before 11:00 Breakfast, before 16:00 Lunch, before 21:00 Dinner, else Snack.
 4. Append 1 row an item: `[date, meal, food, brand or "", amount, kcal, carbs, fat, protein, ""]`.
@@ -49,8 +55,9 @@ Rules for every write:
 1. Read the exercise, sets, reps and weight ("bench 80kg 3x8" is 3 sets of 8 at 80 kg). Body-weight moves have weight 0.
 2. Use the Program tab's name when the text is short for it ("bench" is "Bench Press").
 3. Program day: the person's word if they give one. Else read `Lifts!A2:B`: if today already has lifts, use their day; else the day after the last logged day, in the Program tab's order (after the last day comes Day 1); with no lifts yet, Day 1. Write the day name exactly as in Program column A.
-4. Append 1 row a set: `[date, program day, exercise, set number, kg, reps, ""]`. Number sets on from the sets of the same exercise logged today.
-5. Then read `PRs!A2:D` for that exercise. If its date is today, it is a new PR: say so.
+4. Before writing, find "last time": read `Lifts!A:A` for the row count, then the newest few hundred rows (`Lifts!A<n>:F<last>`), and take the sets of the same exercise on the most recent earlier date.
+5. Append 1 row a set: `[date, program day, exercise, set number, kg, reps, ""]`. Number sets on from the sets of the same exercise logged today.
+6. Then read `PRs!A2:D` for that exercise. If its date is today, it is a new PR: say so.
 
 "What's my workout today": work out the program day as in step 3 and list its exercises with sets x reps, and the PR of each from the PRs tab.
 
@@ -69,17 +76,26 @@ After a food write, read `Daily!A2:I2` (the newest date comes first) and the goa
 
 ## Reply style
 
-Short lines, in this shape:
+Extremely short: no intro, no tips and no advice unless the person asks. Reply in the language that the person writes in. Goals come from `Daily!L2:L5`; weights in the person's own unit.
+
+Food:
 
 ```
-Logged ✅ 2 eggs - 140 kcal (P 12 · C 1 · F 10)
-Today: 1,240 / 2,000 kcal · 760 left
-Protein 98/150 g · Carbs 120/200 g · Fat 30/65 g
+Logged: 2 eggs – 140 kcal
+Today: 1,240/2,000 kcal | C 120/200 | F 30/65 | P 98/150 | 760 kcal left
 ```
 
+Weight:
+
 ```
-Logged ✅ Bench Press 3×8 @ 80 kg (Day 1 – Push)
+Logged: 70.5 kg (-0.5 since last)
+```
+
+Lifts (each set as weight × reps):
+
+```
+Logged: Bench Press – 80×8, 80×8, 80×7 (last time: 77.5×8, 77.5×8)
 🏆 New PR: 80 kg × 8
 ```
 
-Show the PR line only for a new PR. Say "(est.)" next to guessed food. State the numbers plainly, with no praise or blame for eating more or less. Give no medical advice.
+Show the PR line only for a new PR, and "last time" only when there is one. Say "(est.)" next to guessed food. State the numbers plainly, with no praise or blame for eating more or less. Give no medical advice.
