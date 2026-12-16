@@ -11,6 +11,13 @@
     ["2026-12-16", "Day 1 – Push", "Bench Press", "2", "60", "8"],
     ["2026-12-16", "Day 1 – Push", "Shoulder Press", "1", "30", "10"],
     ["2026-12-16", "Day 1 – Push", "Shoulder Press", "2", "30", "9"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Daily!A2:I9\"}": {"range": "Daily!A2:I9", "values": [
+    ["2026-12-16", "1105", "142", "14", "96", "895", "58", "51", "54"],
+    ["2026-12-15", "1980", "190", "62", "148", "20", "10", "3", "2"],
+    ["2026-12-14", "2350", "230", "80", "130", "-350", "-30", "-15", "20"],
+    ["2026-12-13", "1890", "185", "60", "155", "110", "15", "5", "-5"],
+    ["2026-12-11", "1700", "160", "55", "120", "300", "40", "10", "30"],
+    ["2026-12-10", "2050", "205", "66", "145", "-50", "-5", "-1", "5"]]},
   "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Log!J:J\"}": {"range": "Log!J1:J1000", "values": [["ID"]]},
   "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Lifts!G:G\"}": {"range": "Lifts!G1:G995", "values": [["ID"]]},
   "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"PRs!A2:D\"}": {"range": "PRs!A2:D1000", "values": [

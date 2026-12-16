@@ -2,6 +2,12 @@
 
 Log food, gym sets and body weight by chatting with Claude, or by sending a photo. Everything goes into your own Google Sheet, "Calorie Log". On Android you also get a Home screen widget that shows the kcal left, your protein, carbs and fat, what you ate, and today's workout.
 
+## The widget
+
+- **Plate** (peach): what you ate today, with the kcal left and your macros.
+- **Plates** (mint): today's workout from your split, the sets you did, and your PRs.
+- **Weekly summary**: the last 7 days: kcal and protein each day, the days on target, your workouts, this week's PRs, and a 2-sentence summary from Claude.
+
 ## What you need
 
 - A Claude Pro plan or higher (widgets need Pro, Max or Ultra)
