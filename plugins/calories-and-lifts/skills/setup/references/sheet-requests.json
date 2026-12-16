@@ -1,0 +1,809 @@
+[
+ {
+  "updateSheetProperties": {
+   "properties": {
+    "sheetId": 0,
+    "title": "Log",
+    "gridProperties": {
+     "frozenRowCount": 1
+    }
+   },
+   "fields": "title,gridProperties.frozenRowCount"
+  }
+ },
+ {
+  "addSheet": {
+   "properties": {
+    "sheetId": 1,
+    "title": "Daily",
+    "index": 1,
+    "gridProperties": {
+     "rowCount": 1000,
+     "columnCount": 26,
+     "frozenRowCount": 1
+    }
+   }
+  }
+ },
+ {
+  "addSheet": {
+   "properties": {
+    "sheetId": 2,
+    "title": "My foods",
+    "index": 2,
+    "gridProperties": {
+     "rowCount": 1000,
+     "columnCount": 26,
+     "frozenRowCount": 1
+    }
+   }
+  }
+ },
+ {
+  "addSheet": {
+   "properties": {
+    "sheetId": 3,
+    "title": "Weight",
+    "index": 3,
+    "gridProperties": {
+     "rowCount": 1000,
+     "columnCount": 26,
+     "frozenRowCount": 1
+    }
+   }
+  }
+ },
+ {
+  "addSheet": {
+   "properties": {
+    "sheetId": 4,
+    "title": "Lifts",
+    "index": 4,
+    "gridProperties": {
+     "rowCount": 1000,
+     "columnCount": 26,
+     "frozenRowCount": 1
+    }
+   }
+  }
+ },
+ {
+  "addSheet": {
+   "properties": {
+    "sheetId": 5,
+    "title": "PRs",
+    "index": 5,
+    "gridProperties": {
+     "rowCount": 1000,
+     "columnCount": 26,
+     "frozenRowCount": 1
+    }
+   }
+  }
+ },
+ {
+  "addSheet": {
+   "properties": {
+    "sheetId": 6,
+    "title": "Program",
+    "index": 6,
+    "gridProperties": {
+     "rowCount": 1000,
+     "columnCount": 26,
+     "frozenRowCount": 1
+    }
+   }
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 0,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Date"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Meal"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Food"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Brand"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Amount"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "kcal"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Carbs (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Fat (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Protein (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "ID"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 1,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Date"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "kcal"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Carbs (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Fat (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Protein (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "kcal left"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Carbs left"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Fat left"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Protein left"
+       }
+      },
+      {},
+      {
+       "userEnteredValue": {
+        "stringValue": "Daily goal"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 2,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Food"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Brand"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Serving"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "kcal"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Carbs (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Fat (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Protein (g)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Source"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 3,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Date"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Weight (kg)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Change (kg)"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 4,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Date"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Program day"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Exercise"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Set #"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Weight (kg)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Reps"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "ID"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 5,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Exercise"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Best weight (kg)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Reps at best"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Date"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 6,
+    "rowIndex": 0,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Day"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Exercise"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Sets x Reps"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 0,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 10
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 1,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 11
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 2,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 8
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 3,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 3
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 4,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 7
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 5,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 4
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 6,
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 3
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     }
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 1,
+    "rowIndex": 1,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IFERROR(SORT(UNIQUE(FILTER(Log!A2:A, Log!A2:A<>\"\")), 1, FALSE), \"\")"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , SUMIFS(Log!F2:F, Log!A2:A, A2:A)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , SUMIFS(Log!G2:G, Log!A2:A, A2:A)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , SUMIFS(Log!H2:H, Log!A2:A, A2:A)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , SUMIFS(Log!I2:I, Log!A2:A, A2:A)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , $L$2-B2:B))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , $L$3-C2:C))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , $L$4-D2:D))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\", , $L$5-E2:E))"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 1,
+    "rowIndex": 1,
+    "columnIndex": 10
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "kcal"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Carbs (g)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Fat (g)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Protein (g)"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": 5,
+    "rowIndex": 1,
+    "columnIndex": 0
+   },
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IFERROR(SORT(UNIQUE(FILTER(Lifts!C2:C, Lifts!C2:C<>\"\"))), \"\")"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=BYROW(A2:A, LAMBDA(e, IF(e=\"\", , MAXIFS(Lifts!E2:E, Lifts!C2:C, e))))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=BYROW(A2:A, LAMBDA(e, IF(e=\"\", , MAXIFS(Lifts!F2:F, Lifts!C2:C, e, Lifts!E2:E, MAXIFS(Lifts!E2:E, Lifts!C2:C, e)))))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=BYROW(A2:A, LAMBDA(e, IF(e=\"\", , LET(w, MAXIFS(Lifts!E2:E, Lifts!C2:C, e), r, MAXIFS(Lifts!F2:F, Lifts!C2:C, e, Lifts!E2:E, w), MINIFS(Lifts!A2:A, Lifts!C2:C, e, Lifts!E2:E, w, Lifts!F2:F, r)))))"
+       }
+      }
+     ]
+    }
+   ],
+   "fields": "userEnteredValue"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 0,
+    "startRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 1
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "DATE",
+      "pattern": "yyyy-mm-dd"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 1,
+    "startRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 1
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "DATE",
+      "pattern": "yyyy-mm-dd"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 3,
+    "startRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 1
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "DATE",
+      "pattern": "yyyy-mm-dd"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 4,
+    "startRowIndex": 1,
+    "startColumnIndex": 0,
+    "endColumnIndex": 1
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "DATE",
+      "pattern": "yyyy-mm-dd"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": 5,
+    "startRowIndex": 1,
+    "startColumnIndex": 3,
+    "endColumnIndex": 4
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "DATE",
+      "pattern": "yyyy-mm-dd"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ }
+]

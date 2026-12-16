@@ -1,0 +1,9 @@
+{"level": 3, "use": "personal",
+  "core": "kcal left toward the daily goal, protein carbs fat against goals, today's foods, today's workout day with its exercises and PRs, a way to type a food or lift and save it",
+  "asked": "same style as the Calories and Lifts template: indigo ground, peach for food, mint for lifts, white ink",
+  "theme": null, "manner": "same style", "build": "water",
+  "ideas": [
+    {"name": "Fill to goal", "body": "level: kcal left as the hero over a bar that fills toward the goal, macro bars, food and lift sections", "move": "level", "holds": "the bar fill is kcal eaten of the goal, each thin bar a macro of its goal", "own": true, "ground": "#4036C9 #FFC4B0 #9BE7C4 #FFFFFF, dark #231E63", "rows": "food name and kcal in peach, lift name and sets in mint", "fit": 5, "calm": false},
+    {"name": "Plain numbers", "body": "count: kcal left alone in type", "move": "digits", "holds": "the number is kcal left", "own": false, "ground": "#4036C9 #FFFFFF, dark #231E63", "rows": "name and kcal", "fit": 1, "calm": false}
+  ]
+}

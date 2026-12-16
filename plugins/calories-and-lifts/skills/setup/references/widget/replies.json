@@ -1,0 +1,20 @@
+{
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Log!A:A\"}": {"range": "Log!A1:A1000", "values": [["Date"], ["2026-12-16"], ["2026-12-16"], ["2026-12-16"], ["2026-12-16"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Log!A2:J5\"}": {"range": "Log!A2:J5", "values": [
+    ["2026-12-16", "Breakfast", "Oatmeal with banana", "", "1 bowl", "350", "65", "6", "10"],
+    ["2026-12-16", "Breakfast", "Greek yogurt, plain", "", "170 g", "100", "6", "0", "17"],
+    ["2026-12-16", "Lunch (est.)", "Chicken breast, grilled", "", "200 g", "330", "0", "7", "62"],
+    ["2026-12-16", "Lunch (est.)", "White rice, cooked", "", "250 g", "325", "71", "1", "7"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Lifts!A:A\"}": {"range": "Lifts!A1:A995", "values": [["Date"], ["2026-12-16"], ["2026-12-16"], ["2026-12-16"], ["2026-12-16"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Lifts!A2:G5\"}": {"range": "Lifts!A2:G5", "values": [
+    ["2026-12-16", "Day 1 – Push", "Bench Press", "1", "60", "10"],
+    ["2026-12-16", "Day 1 – Push", "Bench Press", "2", "60", "8"],
+    ["2026-12-16", "Day 1 – Push", "Shoulder Press", "1", "30", "10"],
+    ["2026-12-16", "Day 1 – Push", "Shoulder Press", "2", "30", "9"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Log!J:J\"}": {"range": "Log!J1:J1000", "values": [["ID"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"Lifts!G:G\"}": {"range": "Lifts!G1:G995", "values": [["ID"]]},
+  "get_values {\"spreadsheetId\":\"PASTE_SHEET_ID_HERE\",\"range\":\"PRs!A2:D\"}": {"range": "PRs!A2:D1000", "values": [
+    ["Bench Press", "65", "6", "2026-12-09"],
+    ["Shoulder Press", "32.5", "8", "2026-12-09"],
+    ["Squat", "90", "6", "2026-12-11"]]}
+}

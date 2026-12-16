@@ -1,0 +1,7 @@
+{
+  "name": "calories-and-lifts",
+  "version": "0.1.0",
+  "description": "Log food, lifts and body weight into your own Google Sheet by chat or photo, with an Android Home screen widget that shows kcal left, macros and today's workout.",
+  "license": "MIT",
+  "keywords": ["calories", "macros", "gym", "lifting", "google sheets", "widget", "android"]
+}

@@ -1,0 +1,18 @@
+{"harness": "2.0", "platform": "android",
+  "name": "Calories and Lifts",
+  "prompt": "A widget for my calorie and lifting tracker, kept in my own Google Sheet called Calorie Log. It shows the kcal left toward my daily goal with protein, carbs and fat bars, what I ate today, and today's workout day from my split with its exercises, sets, reps and PRs. I type a food or a lift: a lift is read as typed, Claude guesses the kcal and macros of a food, I check it, and Save writes it to my sheet through the Google Sheets connector. Undo removes what the widget saved today. Food and lifts are separate sections in different colors.",
+  "look": {
+    "level": 3,
+    "style": "Fill to goal",
+    "move": "level",
+    "idea": "How much more to eat today, and today's lift",
+    "hero": "kcal left, over a bar that fills toward the daily goal",
+    "archetype": "level",
+    "palette": "indigo ground, peach for food, mint for lifts, white ink, soft lilac macro bars",
+    "type": "default, hero 34 Bold, label 15, rows 13"
+  },
+  "hosts": [],
+  "connector": { "name": "Google Sheets", "tools": ["get_values", "append_values", "batch_clear_values"] },
+  "input": { "action": "log", "hint": "2 eggs, or bench 3x8 80kg", "sample": "Bench 80 kg 3x8" },
+  "updates": [{ "kind": "clock", "origin": "inferred", "every": 1440 }, { "kind": "poll", "origin": "inferred", "minutes": 30 }]
+}

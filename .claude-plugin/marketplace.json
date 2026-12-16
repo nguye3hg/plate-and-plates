@@ -1,0 +1,13 @@
+{
+  "name": "plate-and-plates",
+  "owner": { "name": "nguye3hg" },
+  "description": "A calorie, macro and lifting tracker that keeps your data in your own Google Sheet, with an Android widget.",
+  "plugins": [
+    {
+      "name": "calories-and-lifts",
+      "source": "./plugins/calories-and-lifts",
+      "description": "Log food, lifts and body weight into your own Google Sheet by chat or photo, with an Android Home screen widget.",
+      "version": "0.1.0"
+    }
+  ]
+}
