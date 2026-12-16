@@ -51,7 +51,8 @@ Only when this chat runs in the Claude Android app (a tool, loaded or deferred, 
 
 On Android:
 
-1. Load `anthropic-skills:android-widget-builder` with the Skill tool. Follow it as for a NEW widget made like an existing one (its `texts/make.md` pattern), with these changes:
+0. First list the person's artifacts and look for an Android widget titled "Calories and Lifts". If one exists, ask: "You already have a Calories and Lifts widget. Update that one, or make a new one?" Never change an existing widget without their yes. For a new one, set `"name"` in `widget.json` to "Calories and Lifts 2" and do not touch the old artifact. For an update, follow "To change an existing widget" below.
+1. Load `anthropic-skills:android-widget-builder` with the Skill tool. Follow it as for a NEW widget made like an existing one (its `texts/make.md` pattern; skip its first point about changing an artifact with the same title, since step 0 settled that), with these changes:
    - Start from the 4 files in `references/widget/`: write `widget.js`, `widget.json`, `look.json` and `replies.json` into the new widget folder with the file tools, copying their text. The look and the code come from these files, not from a new design.
    - In `widget.js` change ONLY the lines between `SETUP BLOCK` and `END OF SETUP BLOCK`:
      - `SHEET` = SHEET_ID.
@@ -60,11 +61,11 @@ On Android:
      - `DAYS`: exactly the Day names of the Program tab.
      - `PLAN`: 1 list a day; for each exercise `[name shown in sentence case, sets as a number, reps as text with an en dash like "8–10", [the Program tab's name, then short names people type]]`. A row whose name starts with "Or" is the other choice of the row above.
    - In `replies.json` (made-up answers for the checks only, never published): replace every `PASTE_SHEET_ID_HERE` with SHEET_ID and every `2026-12-16` with today's date (YYYY-MM-DD). Rename the sample lifts to exercises of the person's Day 1, and "Day 1 – Push" to their Day 1 name.
-   - Keep `widget.json` as it is. Its connector is Google Sheets with get_values, append_values and batch_clear_values.
+   - Keep `widget.json` as it is (but for the name in step 0). Its connector is Google Sheets with get_values, append_values and batch_clear_values.
    - Follow the widget guide's Connector step and all its checks.
 2. When it is published, tell the person to tap "Add to home screen" on the widget card.
 
-To change an existing widget (new goals or split): find the artifact "Calories and Lifts" of type Android widget, follow the widget guide's "To change a widget", and change only the SETUP BLOCK.
+To change an existing widget (new goals or split), only after the person's yes: find the artifact "Calories and Lifts" of type Android widget, follow the widget guide's "To change a widget", and change only the SETUP BLOCK.
 
 ## 6. Finish
 

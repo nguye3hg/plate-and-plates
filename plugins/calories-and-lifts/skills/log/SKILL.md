@@ -11,7 +11,7 @@ If the Google Sheets or Google Drive tools are missing, or no sheet is found, sa
 
 ## Find the sheet
 
-Once per chat, search Google Drive: `title = 'Calorie Log' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false and owner = 'me'`. If there are several, take the one most recently changed that has the tabs Log and Lifts, and name it in the reply. Keep its id for the rest of the chat.
+Once per chat, search Google Drive: `title = 'Calorie Log' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false and owner = 'me'`. If there are several with the tabs Log and Lifts, ask which one to use (give each one's link and when it last changed). In a Claude project whose instructions link a sheet, use that sheet. Keep its id for the rest of the chat.
 
 ## The tabs (row 1 is the header, data from row 2)
 

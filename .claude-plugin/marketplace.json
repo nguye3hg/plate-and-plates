@@ -7,7 +7,7 @@
       "name": "calories-and-lifts",
       "source": "./plugins/calories-and-lifts",
       "description": "Log food, lifts and body weight into your own Google Sheet by chat or photo, with an Android Home screen widget.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
