@@ -90,7 +90,7 @@ Reply in a few short lines:
 
 - The sheet link (and the widget, if made).
 - How to log: in any chat, type or send a photo - "2 eggs", "bench 80 kg 3x8", "I weigh 70.5 kg". In the Android widget, tap + and type. The iPhone widget has no typing: it logs again a food or set from today.
-- Android widget: tap a food in its details to delete it; tap an exercise to log the same or a heavier set, type a set for it, or delete its last set. The kg | lb switch is at the end of the Plates tab.
+- Android widget: tap a food in its details to delete it; tap an exercise to log the same or a heavier set, type a set for it, or delete its last set. The kg | lb switch is at the end of the Plates tab. Typing "same as yesterday" logs yesterday's foods again, and a tap on a day of the split shows that day's plan.
 - Each Save from the Android widget shows a check screen from the Claude app first. Scroll down and tap the button to allow it. On iPhone a Save can ask for a second tap ("Tap again").
 
 For iPhone users only, add these short tips (a few lines, no more):

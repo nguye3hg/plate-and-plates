@@ -2,7 +2,7 @@
   "harness": "2.0",
   "platform": "android",
   "name": "Calories and Lifts",
-  "prompt": "A widget for my calorie and lifting tracker, kept in my own Google Sheet called Calorie Log. It shows the kcal left toward my daily goal with protein, carbs and fat bars, what I ate today, and today's workout day from my split with its exercises, sets, reps and PRs. I type a food or a lift: a lift is read as typed, Claude guesses the kcal and macros of a food, I check it, and Save writes it to my sheet through the Google Sheets connector. Undo removes what the widget saved today. Food and lifts are separate sections in different colors, named Plate and Plates. A Weekly summary tab shows each day's kcal and protein of the last 7 days, the days on target, the workouts, this week's PRs, and Claude's 2 sentences on the week. A tap on a food or an exercise opens buttons in its row: a food can be deleted; an exercise can log the same set again, a heavier one, open the typing box set to it, or delete its last set of today. A kg | lb switch in the Plates tab sets the unit for showing weights and for typed numbers with no unit.",
+  "prompt": "A widget for my calorie and lifting tracker, kept in my own Google Sheet called Calorie Log. It shows the kcal left toward my daily goal with protein, carbs and fat bars, what I ate today, and today's workout day from my split with its exercises, sets, reps and PRs. I type a food or a lift: a lift is read as typed, Claude guesses the kcal and macros of a food, I check it, and Save writes it to my sheet through the Google Sheets connector. Undo removes what the widget saved today. Food and lifts are separate sections in different colors, named Plate and Plates. A Weekly summary tab shows each day's kcal and protein of the last 7 days, the days on target, the workouts, this week's PRs, and Claude's 2 sentences on the week. A tap on a food or an exercise opens buttons in its row: a food can be deleted; an exercise can log the same set again, a heavier one, open the typing box set to it, or delete its last set of today. A kg | lb switch in the Plates tab sets the unit for showing weights and for typed numbers with no unit. Typing \"same as yesterday\" in the typing box logs yesterday's foods again. A tap on a day of the split switches the plan to that day. A tap on a food can also fix its amount.",
   "look": {
     "level": 3,
     "style": "Fill to goal",
@@ -24,7 +24,7 @@
   },
   "input": {
     "action": "log",
-    "hint": "2 eggs, or bench 3x8 80kg",
+    "hint": "2 eggs, bench 3x8, or same as yesterday",
     "sample": "Bench 80 kg 3x8"
   },
   "updates": [
