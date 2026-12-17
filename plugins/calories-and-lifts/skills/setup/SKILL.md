@@ -64,6 +64,7 @@ On Android:
      - `SPLIT`: 1 short name a day, in order ("Chest & triceps"). `SHORT`: the same, 10 letters at most ("Chest/tris").
      - `DAYS`: exactly the Day names of the Program tab.
      - `PLAN`: 1 list a day; for each exercise `[name shown in sentence case, sets as a number, reps as text with an en dash like "8–10", [the Program tab's name, then short names people type]]`. A row whose name starts with "Or" is the other choice of the row above.
+     - The code is close to the widget's 64 KB limit. Give each row 3 names at most, leave out a name that is the start of another name in the same row ("Bench" beside "Bench Press"), and add no comments. If the check says that the code is over 64 KB, shorten `PLAN` first.
    - In `replies.json` (made-up answers for the checks only, never published): replace every `PASTE_SHEET_ID_HERE` with SHEET_ID and every `2026-12-16` with today's date (YYYY-MM-DD). Rename the sample lifts to exercises of the person's Day 1, and "Day 1 – Push" to their Day 1 name.
    - Keep `widget.json` as it is (but for the name in step 0). Its connector is Google Sheets with get_values, append_values and batch_clear_values.
    - Follow the widget guide's Connector step and all its checks.
@@ -90,7 +91,7 @@ Reply in a few short lines:
 
 - The sheet link (and the widget, if made).
 - How to log: in any chat, type or send a photo - "2 eggs", "bench 80 kg 3x8", "I weigh 70.5 kg". In the Android widget, tap + and type. The iPhone widget has no typing: it logs again a food or set from today.
-- Android widget: tap a food in its details to delete it; tap an exercise to log the same or a heavier set, type a set for it, or delete its last set. The kg | lb switch is at the end of the Plates tab.
+- Android widget: tap a food in its details to delete it; tap an exercise to log the same or a heavier set, type a set for it, or delete its last set. The kg | lb switch is at the end of the Plates tab. Type "same as yesterday" (in any words) to copy yesterday's foods or one meal: tap a food there to fix its amount or its x to remove it, then Save (3 foods a tap). Tap a day of the plan to make it today's workout.
 - Each Save from the Android widget shows a check screen from the Claude app first. Scroll down and tap the button to allow it. On iPhone a Save can ask for a second tap ("Tap again").
 
 For iPhone users only, add these short tips (a few lines, no more):
