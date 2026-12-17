@@ -13,6 +13,8 @@ Log food, gym sets and body weight by chatting with Claude, or by sending a phot
 - **Weekly summary**: the last 7 days: kcal and protein each day, the days on target, your workouts, this week's PRs, and a 2-sentence summary from Claude.
 - **Tap a row** (Android): tap a food to delete it. Tap an exercise to log the same set again, log a heavier one (+2.5 kg or +5 lb), type a set for it, or delete its last set of today. To change an entry, delete it and add it again with **+**.
 - **kg | lb switch** (Android, in the Plates tab): shows weights in kg or lb, and sets the unit for numbers you type without one.
+- **Same as yesterday** (Android): tap **+** and type "same as yesterday", or say it any other way ("copy yesterday's lunch"). The widget shows yesterday's foods, or one meal. Tap a food to fix its amount ("150 g", "half"), or its **x** to remove it, then tap **Save** (up to 3 foods a tap).
+- **Switch the workout day** (Android): tap any day of your plan to make it today's workout.
 
 ## What you need
 
